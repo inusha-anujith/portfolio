@@ -157,13 +157,27 @@ export const education = {
 
 // 3D models shown in the Lab section (exported from Blender as .glb in Step 7)
 export const models = [
-  { file: "/models/donut.glb", title: "Glazed donut", note: "Modelling, particle sprinkles, Cycles materials" },
-  { file: "/models/teacup.glb", title: "Glass teacup", note: "Glass & liquid shaders, studio lighting" },
+  { file: "/models/donut.glb", title: "Glazed donut", note: "Modelled in Blender, 700 particle sprinkles" },
+  { file: "/models/teacup.glb", title: "Glass coffee cup", note: "Glass and liquid materials, saucer" },
 ];
 
 export const dashboards = [
-  { src: "/lab/powerbi-kadelk.png", title: "KadeLK.com Sales Review 2024–2025", note: "KPIs, YoY growth, revenue and return rate by province" },
-  { src: "/lab/powerbi-financial.png", title: "Financial Sales Dashboard 2013/2014", note: "Profit margin, sales by month, product and country" },
+  {
+    src: "/lab/powerbi-kadelk.webp",
+    title: "KadeLK.com Sales Review 2024–2025",
+    note: "KPIs, YoY growth, revenue and return rate by province, 4 slicers",
+    href: "/lab/powerbi-kadelk.png",
+    cta: "View full dashboard ↗",
+    accent: "#6c8cff",
+  },
+  {
+    src: "/lab/powerbi-financial.webp",
+    title: "Financial Sales Dashboard 2013/2014",
+    note: "Profit margin, sales by month, product and country, segment filter",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7531547257519775744/",
+    cta: "View post on LinkedIn ↗",
+    accent: "#4da3ff",
+  },
 ];
 
 // Revealed inside the portrait by the x-ray lens (Step 4)

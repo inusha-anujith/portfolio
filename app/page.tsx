@@ -5,6 +5,7 @@ import Skills from "@/components/Skills";
 import Journey from "@/components/Journey";
 import Projects from "@/components/Projects";
 import ScrollReveal from "@/components/ScrollReveal";
+import Lab from "@/components/Lab";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <Skills />
         <Journey />
         <Projects />
+        <Lab/>
       </main>
       <ScrollReveal />
     </>

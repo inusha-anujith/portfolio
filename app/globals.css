@@ -457,3 +457,43 @@ h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.03em; line-height: 
 }
 
 .project { max-width: 1040px; margin: 0 auto; width: 100%; }
+
+/* ═══════════ Lab: 3D models + dashboards ═══════════ */
+.lab__head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px 40px; align-items: end; margin: 0 0 26px; }
+.lab__tag { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: var(--accent); }
+.lab__head h3 { font-size: clamp(22px, 2.4vw, 32px); }
+.lab__head p { color: #b3bfda; font-size: 15.5px; }
+.lab__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: clamp(60px, 8vw, 100px); }
+.lab__item { margin: 0; }
+.lab__item figcaption { display: grid; gap: 2px; margin-top: 16px; padding: 0 4px 6px; }
+.lab__item figcaption b { font-family: var(--heading); font-size: 17px; }
+.lab__item figcaption span { color: var(--dim); font-size: 14px; }
+.lab__item.card { padding: 14px; }
+
+/* 3D viewer box */
+.model {
+  position: relative; height: 380px; border-radius: 16px; overflow: hidden; cursor: grab;
+  background: radial-gradient(circle at 50% 60%, #16285e, #070c1c 75%);
+}
+.model:active { cursor: grabbing; }
+.model__hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); pointer-events: none;
+  font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(6,12,30,.7); border: 1px solid var(--line); color: var(--dim);
+}
+.model__loading { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+/* monitor frame for dashboards */
+.monitor { display: block; transition: transform .4s cubic-bezier(.2,.7,.1,1); }
+.monitor:hover { transform: translateY(-6px); }
+.monitor__screen { padding: 1.6%; border-radius: 12px; background: #0b0f1b; border: 1px solid rgba(160,190,255,.22); box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
+.monitor__screen img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.monitor__neck { width: 12%; height: 26px; margin: 0 auto; background: linear-gradient(90deg, #2a3148, #5a6688, #2a3148); }
+.monitor__foot { width: 32%; height: 8px; margin: 0 auto; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #6b7799, #2a3148); }
+
+@media (max-width: 860px) {
+  .lab__head, .lab__grid { grid-template-columns: 1fr; }
+  .model { height: 320px; }
+}
+
+.model__loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
