@@ -79,6 +79,8 @@ export type Project = {
   repo: string;                          // clicking the image opens this
   links: { label: string; href: string }[];
   image: string;                         // showcase image in /public/projects
+  accent: string;                        // glow colour on hover
+  
 };
 
 export const projects: Project[] = [
@@ -96,6 +98,7 @@ export const projects: Project[] = [
     repo: "https://github.com/inusha-anujith/wealthwise",
     links: [{ label: "GitHub", href: "https://github.com/inusha-anujith/wealthwise" }],
     image: "/projects/wealthwise.webp",
+    accent: "#4da3ff",
   },
   {
     name: "Waveskill",
@@ -113,6 +116,7 @@ export const projects: Project[] = [
       { label: "Backend", href: "https://github.com/inusha-anujith/Waveskill-Backend" },
     ],
     image: "/projects/waveskill.webp",
+    accent: "#7c8cff",
   },
   {
     name: "APEXDESK",
@@ -126,6 +130,7 @@ export const projects: Project[] = [
     repo: "https://github.com/inusha-anujith/enterprise-ticketing-system",
     links: [{ label: "GitHub", href: "https://github.com/inusha-anujith/enterprise-ticketing-system" }],
     image: "/projects/apexdesk.webp",
+    accent: "#38d6c4",
   },
   {
     name: "H & A Clothing",
@@ -140,9 +145,9 @@ export const projects: Project[] = [
     repo: "https://github.com/H-A-Clothing",
     links: [{ label: "GitHub", href: "https://github.com/H-A-Clothing" }],
     image: "/projects/ha-clothing.webp",
+    accent: "#a98bff",
   },
 ];
-
 export const education = {
   school: "University of Moratuwa",
   degree: "B.Sc. (Hons) in Information Technology & Management",
