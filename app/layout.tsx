@@ -8,7 +8,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://inusha-anujith.github.io"),
+  metadataBase: new URL("https://inushaanujith.me"),
   title: "Inusha Anujith — Full-Stack Software Engineer",
   description:
     "Portfolio of Inusha Anujith: full-stack software engineer, IT & Management undergraduate at the University of Moratuwa, Blender 3D artist and Power BI dashboard builder.",
