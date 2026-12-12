@@ -43,6 +43,14 @@ export const skillGroups = [
 ];
 
 export const journey = [
+
+        {
+    when: "2023",
+    title: "G.C.E. Advanced Level",
+    where: "Physical Science stream",
+    text: "Studied maths, physics and chemistry, which built the analytical, problem-solving base I now use in software.",
+  },
+
   {
     when: "2024",
     title: "Started B.Sc. (Hons) IT & Management",
@@ -152,14 +160,9 @@ export const education = {
   school: "University of Moratuwa",
   degree: "B.Sc. (Hons) in Information Technology & Management",
   years: "2024 – Present",
-  focus: ["Software engineering", "Data structures & algorithms", "Databases", "Management & business"],
+  focus: ["Software engineering", "Databases", "Web Technologies", "Management", "Financial Accounting", "Marketing"],
 };
 
-// 3D models shown in the Lab section (exported from Blender as .glb in Step 7)
-export const models = [
-  { file: "/models/donut.glb", title: "Glazed donut", note: "Modelled in Blender, 700 particle sprinkles" },
-  { file: "/models/teacup.glb", title: "Glass coffee cup", note: "Glass and liquid materials, saucer" },
-];
 
 export const dashboards = [
   {

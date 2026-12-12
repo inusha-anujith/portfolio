@@ -46,6 +46,7 @@ export default function Journey() {
           <span className="dim edu__years">{education.years} · Sri Lanka</span>
           <h3>{education.degree}</h3>
           <p className="edu__school">{education.school}</p>
+                <p className="dim" style={{ fontSize: 13, marginBottom: 8 }}>Key modules</p>
           <div className="chips">
             {education.focus.map((f) => <span key={f}>{f}</span>)}
           </div>

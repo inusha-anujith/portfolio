@@ -4,8 +4,10 @@ import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Journey from "@/components/Journey";
 import Projects from "@/components/Projects";
-import ScrollReveal from "@/components/ScrollReveal";
 import Lab from "@/components/Lab";
+import Contact from "@/components/Contact";
+import Terminal from "@/components/Terminal";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
@@ -17,8 +19,10 @@ export default function Home() {
         <Skills />
         <Journey />
         <Projects />
-        <Lab/>
+        <Lab />
       </main>
+      <Contact />
+      <Terminal />
       <ScrollReveal />
     </>
   );
