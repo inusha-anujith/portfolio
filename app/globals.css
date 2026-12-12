@@ -627,3 +627,27 @@ kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--line);
 
 /* floating terminal button */
 [data-theme="light"] .term-fab { background: rgba(255,255,255,.9); }
+
+/* ═══════════ Hero name: make "Inusha" the star ═══════════ */
+.hero__hello {
+  font-family: var(--heading); font-size: clamp(20px, 1.8vw, 26px); font-weight: 600;
+  color: var(--dim); letter-spacing: -0.01em; margin-bottom: 4px;
+}
+.hero__title { line-height: .95; }
+.hero__first {
+  display: block; font-size: clamp(60px, 6.6vw, 108px); font-weight: 800; letter-spacing: -0.055em;
+  background: linear-gradient(180deg, #ffffff 35%, #8ec5ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 28px rgba(77, 163, 255, .35));
+  padding-bottom: .06em;   /* keeps the bottom of letters like "g" from being cut */
+}
+.hero__last {
+  display: block; margin-top: 6px; font-size: clamp(36px, 3.8vw, 60px); font-weight: 700;
+  letter-spacing: -0.04em; color: var(--ink);
+}
+
+/* light mode version */
+[data-theme="light"] .hero__first {
+  background-image: linear-gradient(180deg, #0b1430 35%, #2563eb);
+  filter: drop-shadow(0 0 22px rgba(37, 99, 235, .18));
+}

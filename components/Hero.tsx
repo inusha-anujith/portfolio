@@ -125,10 +125,10 @@ export default function Hero() {
           <span className="pulse" />
           {profile.status}
         </p>
+         <p className="hero__hello">Hi, I&apos;m</p>
         <h1 className="hero__title">
-          Hi, I&apos;m
-          <br />
-          <span className="gradient-text">{profile.first}</span> {profile.last}.
+          <span className="hero__first">{profile.first}</span>
+          <span className="hero__last">{profile.last}.</span>
         </h1>
         <p className="hero__sub mono">
           <span className="dim">~/building</span> <span className="accent">›</span>{" "}
