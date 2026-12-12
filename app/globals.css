@@ -550,3 +550,80 @@ kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--line);
   .term-fab kbd { display: none; }
   .term__body { font-size: 12px; }
 }
+
+/* ═══════════ Logo <inusha/> ═══════════ */
+.logo { display: flex; align-items: center; font-family: var(--heading); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); }
+.logo__br { color: var(--accent); font-weight: 600; transition: transform .3s; }
+.logo__slash { color: var(--teal); margin-left: 1px; }
+.logo:hover .logo__br:first-child { transform: translateX(-3px); }
+.logo:hover .logo__br:last-child { transform: translateX(3px); }
+
+/* ═══════════ Navbar right side ═══════════ */
+.nav__right { display: flex; align-items: center; gap: 8px; }
+.nav__icon {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: var(--dim); background: transparent; border: 1px solid var(--line);
+  transition: color .25s, border-color .25s, background .25s, transform .25s;
+}
+.nav__icon:hover { color: var(--ink); border-color: rgba(120,170,255,.45); background: rgba(77,163,255,.08); transform: translateY(-1px); }
+@media (max-width: 480px) {
+  .nav { padding-left: 16px; }
+  .nav__right { gap: 6px; }
+  .nav__icon { width: 34px; height: 34px; }
+  .nav__right .btn { padding: 8px 12px; }
+}
+
+/* ═══════════ Light theme ═══════════ */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7fc;
+  --panel: rgba(255, 255, 255, .82);
+  --line: rgba(30, 60, 140, .14);
+  --ink: #0b1430;
+  --dim: #5a6684;
+  --text2: #3b4766;
+  --accent: #2563eb;
+  --accent2: #5b5bd6;
+  --teal: #0d9488;
+}
+[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(37,99,235,.10), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(91,91,214,.08), transparent 60%),
+    var(--bg);
+}
+/* gradients that were light-on-dark → deeper colours on light */
+[data-theme="light"] .gradient-text { background-image: linear-gradient(100deg, #2563eb, #5b5bd6 60%, #0d9488); }
+[data-theme="light"] .stat b { background-image: linear-gradient(180deg, #0b1430, #2563eb); }
+
+/* navbar, hero */
+[data-theme="light"] .nav { background: rgba(255,255,255,.75); }
+[data-theme="light"] .stars { filter: invert(1) hue-rotate(180deg); opacity: .45; }
+[data-theme="light"] .hero__aurora { opacity: .35; }
+[data-theme="light"] .hero__giant span {
+  -webkit-text-stroke-color: rgba(37,99,235,.22);
+  background-image: linear-gradient(180deg, rgba(37,99,235,.12), transparent 75%);
+}
+[data-theme="light"] .status { color: #0b6b60; border-color: rgba(13,148,136,.35); background: rgba(13,148,136,.08); }
+
+/* body text that was light grey-blue */
+[data-theme="light"] .about__text p,
+[data-theme="light"] .stop__card p,
+[data-theme="light"] .project__points li,
+[data-theme="light"] .lab__head p,
+[data-theme="light"] .skill li,
+[data-theme="light"] .chips span { color: var(--text2); }
+
+/* cards */
+[data-theme="light"] .card { box-shadow: 0 12px 34px -20px rgba(20,40,90,.28); }
+[data-theme="light"] .skill li { background: rgba(37,99,235,.06); border-color: rgba(37,99,235,.12); }
+[data-theme="light"] .skill--creative { background: linear-gradient(140deg, rgba(13,148,136,.10), rgba(91,91,214,.10)); }
+[data-theme="light"] .edu__school { color: #2f5fcf; }
+[data-theme="light"] .edu__crest { background: radial-gradient(circle at 30% 30%, rgba(37,99,235,.22), rgba(255,255,255,.7)); }
+
+/* code card stays dark, like a real editor */
+[data-theme="light"] .codecard { background: #0b1430; border-color: #0b1430; }
+[data-theme="light"] .codecard__bar { border-color: rgba(255,255,255,.08); color: #8591b0; }
+
+/* floating terminal button */
+[data-theme="light"] .term-fab { background: rgba(255,255,255,.9); }
