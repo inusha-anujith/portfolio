@@ -95,7 +95,7 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/inusha-anujith/wealthwise",
     links: [{ label: "GitHub", href: "https://github.com/inusha-anujith/wealthwise" }],
-    image: "/projects/wealthwise.png",
+    image: "/projects/wealthwise.webp",
   },
   {
     name: "Waveskill",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
       { label: "Frontend", href: "https://github.com/inusha-anujith/Waveskill-HR-System" },
       { label: "Backend", href: "https://github.com/inusha-anujith/Waveskill-Backend" },
     ],
-    image: "/projects/waveskill.png",
+    image: "/projects/waveskill.webp",
   },
   {
     name: "APEXDESK",
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/inusha-anujith/enterprise-ticketing-system",
     links: [{ label: "GitHub", href: "https://github.com/inusha-anujith/enterprise-ticketing-system" }],
-    image: "/projects/apexdesk.png",
+    image: "/projects/apexdesk.webp",
   },
   {
     name: "H & A Clothing",
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/H-A-Clothing",
     links: [{ label: "GitHub", href: "https://github.com/H-A-Clothing" }],
-    image: "/projects/ha-clothing.png",
+    image: "/projects/ha-clothing.webp",
   },
 ];
 
