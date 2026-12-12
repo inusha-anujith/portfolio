@@ -161,8 +161,48 @@ export const dashboards = [
   { src: "/lab/powerbi-financial.png", title: "Financial Sales Dashboard 2013/2014", note: "Profit margin, sales by month, product and country" },
 ];
 
-// Symbols revealed when hovering the portrait (Step 4)
-export const passions = [
-  "Coding", "Super cars", "Vehicles", "3D modelling", "Video editing", "Designing",
-  "Creativity", "Thinking", "Teamwork", "Coordinating", "Data", "Problem solving",
+// Revealed inside the portrait by the x-ray lens (Step 4)
+// x, y  = where the icon sits ON your body, in % of the photo (0,0 top-left → 100,100 bottom-right)
+//         the name always appears to the right of the icon, in the same pill
+// group = colour: mind = teal, heart = pink, tech = blue, hands = violet
+export type Passion = {
+  label: string;
+  icon: string;
+  group: "mind" | "heart" | "tech" | "hands";
+  x: number;
+  y: number;
+};
+
+export const passions: Passion[] = [
+  // 🧠 head
+  { label: "Thinking", icon: "brain", group: "mind", x: 49, y: 5 },
+  { label: "Problem solving", icon: "puzzle", group: "mind", x: 48, y: 20 },
+  { label: "Creativity", icon: "sparkles", group: "mind", x: 55, y: 31 },
+  { label: "Ideas", icon: "bulb", group: "mind", x: 34, y: 32 },
+  { label: "Fast learner", icon: "book", group: "mind", x: 56, y: 39 },
+
+  // ❤️ heart side
+  { label: "Automobile", icon: "car", group: "heart", x: 64, y: 59 },
+  { label: "Supercars", icon: "gauge", group: "heart", x: 72, y: 70 },
+
+  // 🤲 arms
+  { label: "3D modelling", icon: "box", group: "hands", x: 19, y: 68 },
+  { label: "Teamwork", icon: "users", group: "hands", x: 15, y: 77 },
+  { label: "Power BI", icon: "chart", group: "hands", x: 14, y: 86 },
+  { label: "Video editing", icon: "clapperboard", group: "hands", x: 89, y: 79 },
+  { label: "Designing", icon: "pen", group: "hands", x: 88, y: 87 },
+  { label: "Coordinating", icon: "workflow", group: "hands", x: 87, y: 95 },
+
+  // 💻 chest & body
+  { label: "REST APIs", icon: "network", group: "tech", x: 38, y: 47 },
+  { label: "Databases", icon: "database", group: "tech", x: 64, y: 51 },
+  { label: "Spring Boot", icon: "leaf", group: "tech", x: 21, y: 59 },
+  { label: "React", icon: "atom", group: "tech", x: 52, y: 68 },
+  { label: "Coding", icon: "code", group: "tech", x: 47, y: 76 },
+  { label: "Git", icon: "git", group: "tech", x: 69, y: 78 },
+  { label: "Testing", icon: "flask", group: "tech", x: 38, y: 86 },
+  { label: "Security", icon: "shield", group: "tech", x: 61, y: 87 },
+  { label: "Node.js", icon: "server", group: "tech", x: 23, y: 95 },
+  { label: "Docker", icon: "container", group: "tech", x: 46, y: 96 },
+  { label: "Java", icon: "coffee", group: "tech", x: 69, y: 96 },
 ];

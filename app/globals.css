@@ -120,7 +120,7 @@ h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.03em; line-height: 
 .hero__photo { grid-column: 2; grid-row: 1 / span 2; align-self: end; position: relative; z-index: 3; animation: fadeUp 1.2s ease .2s both; }
 .hero__photo img {
   width: 100%; height: auto; max-height: 82svh; object-fit: contain; object-position: bottom;
-  filter: drop-shadow(0 0 1px rgba(150,190,255,.6)) drop-shadow(0 0 40px rgba(60,120,255,.35));
+    filter: drop-shadow(0 0 1px rgba(150,190,255,.6));
   -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
           mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
 }
@@ -157,4 +157,164 @@ h1, h2, h3 { font-family: var(--heading); letter-spacing: -0.03em; line-height: 
   .hero__right { grid-column: 1; grid-row: 2; justify-self: start; max-width: 460px; margin-top: 18px; }
   .hero__photo { grid-column: 1; grid-row: 3; justify-self: center; width: min(420px, 88vw); margin-top: 10px; }
   .hero__giant, .hero__meta { display: none; }
+}
+
+/* ═══════════ Portrait x-ray lens ═══════════ */
+/* registering --r lets the lens SIZE animate while its POSITION follows the cursor instantly */
+@property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.portrait {
+  --mx: 50%; --my: 40%; --r: 0px;
+  position: relative; width: fit-content; margin: 0 auto; cursor: none; touch-action: pan-y;
+  transition: --r .3s cubic-bezier(.2,.8,.2,1);
+}
+.portrait--on { --r: 120px; }
+
+/* photo box = exact image size, so the stencil and % positions line up */
+.portrait img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 82svh; object-fit: initial;
+}
+
+/* blueprint background inside your silhouette, visible only in the lens */
+.xray {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  -webkit-mask-size: 100% 100%, 100% 100%; mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  background:
+    radial-gradient(150px circle at var(--mx) var(--my), rgba(77,163,255,.30), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,170,255,.10) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(120,170,255,.10) 0 1px, transparent 1px 22px),
+    linear-gradient(160deg, #0d1d48, #050b1f);
+  clip-path: circle(var(--r) at var(--mx) var(--my));
+}
+
+/* icon + name pills: drawn above, never cut, always horizontal */
+.xray__items { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.xray__item {
+  position: absolute; display: flex; align-items: center; gap: 6px;
+  padding: 3px 11px 3px 3px; border-radius: 999px; white-space: nowrap;
+  background: rgba(4, 9, 24, .9);
+  border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent);
+  /* the icon's centre (15px from the left) sits exactly on the x/y spot */
+  transform: translate(-15px, -50%) scale(.6); transform-origin: 15px 50%;
+  opacity: 0;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2,.9,.3,1.3);
+}
+.xray__item.is-in {
+  opacity: 1; transform: translate(-15px, -50%) scale(1);
+  animation: bob var(--float) ease-in-out var(--fdelay) infinite alternate;
+}
+@keyframes bob { from { translate: 0 -3px; } to { translate: 0 3px; } }
+
+.xray__icon {
+  width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  color: var(--c); background: color-mix(in srgb, var(--c) 22%, #060c22);
+}
+.xray__label { font-size: 11.5px; font-weight: 600; color: #f1f5ff; }
+
+.xray__item--mind  { --c: #38d6c4; }
+.xray__item--heart { --c: #ff6b9a; }
+.xray__item--tech  { --c: #5aa9ff; }
+.xray__item--hands { --c: #a98bff; }
+
+/* glowing ring: follows the cursor instantly, only its size animates */
+.lens {
+  position: absolute; left: var(--mx); top: var(--my); z-index: 3; pointer-events: none;
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2); transform: translate(-50%, -50%);
+  border-radius: 50%; border: 1px solid rgba(140,190,255,.75);
+  box-shadow: 0 0 24px rgba(77,163,255,.45), inset 0 0 24px rgba(77,163,255,.25);
+}
+
+/* hint pill */
+.portrait__hint {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 12px; font-weight: 600;
+  border-radius: 999px; background: rgba(6,12,30,.7); border: 1px solid rgba(140,185,255,.3);
+  backdrop-filter: blur(8px); transition: opacity .4s; white-space: nowrap;
+}
+.portrait__hint .pulse { background: var(--accent); }
+.portrait--on .portrait__hint { opacity: 0; }
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-mouse { display: none; } .hint-touch { display: inline; }
+  .portrait { cursor: auto; }
+}
+
+/* phones: smaller lens and pills (85px matches lensRadius() in PortraitReveal.tsx) */
+@media (max-width: 680px) {
+  .portrait--on { --r: 85px; }
+  .xray__item { padding: 2px 8px 2px 2px; gap: 4px; transform: translate(-12px, -50%) scale(.6); transform-origin: 12px 50%; }
+  .xray__item.is-in { transform: translate(-12px, -50%) scale(1); }
+  .xray__icon { width: 20px; height: 20px; }
+  .xray__icon svg { width: 12px; height: 12px; }
+  .xray__label { font-size: 10px; }
+}
+
+/* hidden visually, still read by screen readers */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* each icon starts hidden behind your head, then flies to its spot */
+.bit {
+  position: absolute; left: 50%; top: 30%;
+  transform: translate(-50%, -50%) scale(.2); opacity: 0;
+  transition:
+    left .9s cubic-bezier(.2,.9,.25,1.15) var(--delay),
+    top .9s cubic-bezier(.2,.9,.25,1.15) var(--delay),
+    transform .9s cubic-bezier(.2,.9,.25,1.15) var(--delay),
+    opacity .4s ease var(--delay);
+}
+.portrait--on .bit {
+  left: var(--x); top: var(--y); opacity: 1;
+  transform: translate(-50%, -50%)
+             translate(calc(var(--px) * var(--depth) * -40px), calc(var(--py) * var(--depth) * -40px))
+             scale(1);
+}
+
+/* gentle floating once they've landed */
+.bit__inner { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.portrait--on .bit__inner { animation: float var(--float) ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+.bit--left .bit__inner { flex-direction: row-reverse; }   /* labels point outward on the left side */
+
+.bit__icon {
+  width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, rgba(6,12,30,.85));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent);
+  backdrop-filter: blur(6px);
+}
+.bit__label {
+  font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 5px 10px; border-radius: 999px;
+  background: rgba(6,12,30,.75); border: 1px solid var(--line); backdrop-filter: blur(6px);
+}
+.bit--tech { --c: #5aa9ff; }
+.bit--creative { --c: #a98bff; }
+.bit--soft { --c: #38d6c4; }
+
+/* "Hover me" hint on the photo */
+.portrait__hint {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 3;
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 12px; font-weight: 600;
+  border-radius: 999px; background: rgba(6,12,30,.7); border: 1px solid rgba(140,185,255,.3);
+  backdrop-filter: blur(8px); transition: opacity .4s;
+}
+.portrait__hint .pulse { background: var(--accent); }
+.portrait--on .portrait__hint { opacity: 0; }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
+
+/* fade the hero text while the icons are out */
+.hero--focus .hero__left, .hero--focus .hero__right { opacity: .1; filter: blur(3px); }
+
+/* phones: icons become a tidy cloud over the lower part of the photo */
+@media (max-width: 680px) {
+  .bits { inset: auto 0 10% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 4px; }
+  .bit, .portrait--on .bit { position: static; transform: none; transition: opacity .4s ease var(--delay); }
+  .bit__inner, .bit--left .bit__inner { flex-direction: row; gap: 5px; animation: none !important; }
+  .bit__icon { width: 26px; height: 26px; border-radius: 8px; }
+  .bit__icon svg { width: 14px; height: 14px; }
+  .bit__label { font-size: 11px; padding: 3px 8px; }
+  .portrait__hint { bottom: 22%; }
 }

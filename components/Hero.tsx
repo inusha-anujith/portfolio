@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
+import PortraitReveal from "@/components/PortraitReveal";
 
 /* ── Slowly drifting, twinkling stars drawn on a <canvas> ── */
 function StarField() {
@@ -135,9 +136,9 @@ export default function Hero() {
         </p>
       </div>
 
-      {/* Centre: portrait. Step 4 swaps this <img> for the hover effect */}
+        {/* Centre: portrait with hover icons */}
       <div className="hero__photo">
-        <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+        <PortraitReveal src={profile.photo} alt={`Portrait of ${profile.name}`} />
       </div>
 
       {/* Right: short intro + buttons */}
